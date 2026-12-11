@@ -3,7 +3,8 @@
 **Taxonomic diversity indices for ecological community data — in one
 place.**  
 Classical measures, Clarke & Warwick distinctness, and the Deng
-entropy-based Ozkan (2018) method, with an interactive dashboard and
+entropy-based Ozkan (2018) pTO method with the Ozkan & Mert (2022)
+reinforced estimators — plus an interactive dashboard and
 publication-ready graphics.
 
 [![CRAN
@@ -55,6 +56,11 @@ install.packages("taxdiv")
 devtools::install_github("mgorgoz/taxonomic-diversity-r")
 ```
 
+> **Which version?** This repository is the current release, **1.0.0**.
+> CRAN still hosts the earlier **0.1.0**; the CRAN release will be
+> brought in line with the version described here. For every feature and
+> result shown below, use the development version from GitHub.
+
 ## 🚀 Quick Start
 
 ``` r
@@ -79,7 +85,7 @@ tax_tree <- build_tax_tree(
 )
 
 compare_indices(community, tax_tree)  # all 14 indices at once
-ozkan_pto(community, tax_tree)        # the 8 Ozkan pTO values
+ozkan_pto(community, tax_tree)        # pTO estimators + per-level Deng entropy
 ```
 
 **From Excel — one command, all sites, automatic column detection:**
@@ -95,6 +101,16 @@ batch_analysis(data)
 
 A ready-to-use Excel template ships with the package:
 [`taxdiv_data_template.xlsx`](https://mgorgoz.github.io/taxonomic-diversity-r/inst/templates/taxdiv_data_template.xlsx).
+
+**Try it on real data.** `med_forest` — a 92-plot Mediterranean forest
+survey (72 taxa, seven taxonomic ranks, cover-abundance scale) — ships
+with the package and powers the worked example in the companion paper:
+
+``` r
+
+data(med_forest)
+batch_analysis(med_forest, full = TRUE, n_iter = 5000, seed = 42)
+```
 
 ## 📊 Gallery
 
@@ -114,21 +130,30 @@ on the bundled `anatolian_trees` data:
 | ![Taxonomic dendrogram](reference/figures/README-tree.png) | ![Composition bubble plot](reference/figures/README-bubble.png) |
 | **Dendrogram** — taxonomic hierarchy | **Bubble** — species contributions |
 | ![Stochastic resampling trajectory](reference/figures/README-iteration.png) |  |
-| **Iteration** — stochastic resampling trajectory (Run 2) |  |
+| **Iteration** — stochastic resampling trajectory (reinforced estimators) |  |
 
 ## ✨ Why taxdiv?
 
-| Feature | vegan | ape | **taxdiv** |
-|----|:--:|:--:|:--:|
-| Shannon / Simpson | yes | — | yes |
-| Clarke & Warwick suite (Delta, Delta\*, AvTD, VarTD) | — | partial | **yes** |
-| Ozkan pTO — 8 indices (Run 1+2+3) | — | — | **yes** |
-| Simulation-based significance (funnel plots) | — | — | **yes** |
-| Taxonomic rarefaction with bootstrap CI | — | — | **yes** |
-| Stochastic resampling + sensitivity analysis | — | — | **yes** |
-| Bias-corrected Shannon (Miller-Madow, Grassberger, Chao-Shen) | — | — | **yes** |
-| Excel → results in one command | — | — | **yes** |
-| Interactive Shiny dashboard | — | — | **yes** |
+No other R package implements Deng entropy or the Ozkan pTO estimators.
+taxdiv is the only package that brings the **Clarke & Warwick**
+distinctness indices and the **Ozkan pTO** family together with the
+classical measures in a single, reproducible workflow. Compared with the
+packages most likely to be considered alternatives:
+
+| Feature | **taxdiv** | vegan | adiv | hillR | entropart | iNEXT |
+|----|:--:|:--:|:--:|:--:|:--:|:--:|
+| Shannon / Simpson | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Shannon bias corrections (Miller-Madow, Grassberger, Chao-Shen) | ✅ | — | — | — | ✅ | — |
+| Clarke & Warwick suite (Delta, Delta\*, AvTD, VarTD) | ✅ | ✅ | — | — | — | — |
+| Taxonomic distance matrix | ✅ | ✅ | ✅ | — | — | — |
+| Significance testing for AvTD / VarTD (funnel plots) | ✅ | partial | — | — | — | — |
+| **Deng entropy** | ✅ | — | — | — | — | — |
+| **Ozkan pTO estimators** | ✅ | — | — | — | — | — |
+| **Reinforced (maximum) estimators** | ✅ | — | — | — | — | — |
+| Rarefaction of taxonomic indices | ✅ | — | — | — | — | — |
+| Hill numbers | — | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Integrated ggplot2 visualisation | ✅ | — | — | — | ✅ | ✅ |
+| Interactive dashboard | ✅ | — | — | — | — | — |
 
 ## 🧰 Features
 
@@ -153,19 +178,30 @@ methods total), and the four example datasets (`anatolian_trees`,
 `med_forest`, `campus_comm`, `campus_gytk`) let you try everything
 immediately.
 
-## 🔁 Excel macro equivalence
+## 🔁 Validation & Excel-macro equivalence
 
-taxdiv reproduces the 8 Ozkan pTO values from the original Excel macro,
-with full reproducibility via a `seed` argument:
+taxdiv is checked against the original sources: it reproduces the
+published pTO worked example of Ozkan (2018), returns Clarke & Warwick
+indices identical to `vegan::taxondive()`, and satisfies the
+mathematical inequalities of Ozkan & Mert (2022) on every plot — all
+covered by a 668-expectation test suite.
 
-| Excel macro | taxdiv |
-|----|----|
-| Run 1 — uT0+, T0+ | `uTO_plus`, `TO_plus` |
-| Run 2 — uT0, T0 | `uTO`, `TO` |
-| Run 3 — uT0+max, T0+max, uT0max, T0max | `uTO_plus_max`, `TO_plus_max`, `uTO_max`, `TO_max` |
+The eight pTO values are the four **original** estimators (OD) and their
+four **reinforced** counterparts (OMD):
 
-The `_max` variants use only informative taxonomic levels (where Deng
-entropy \> 0), matching the macro’s Run 3 behavior.
+|                | Original (OD)     | Reinforced (OMD, `_max`)  |
+|----------------|-------------------|---------------------------|
+| **Unweighted** | `uTO`, `uTO_plus` | `uTO_max`, `uTO_plus_max` |
+| **Weighted**   | `TO`, `TO_plus`   | `TO_max`, `TO_plus_max`   |
+
+The original estimators come from the deterministic
+[`ozkan_pto()`](https://mgorgoz.github.io/taxonomic-diversity-r/reference/ozkan_pto.md).
+The reinforced `_max` estimators are the maxima found by the TD_OMD
+program’s three-step procedure (jackknife → resampling → sensitivity),
+reproduced by
+[`ozkan_pto_full()`](https://mgorgoz.github.io/taxonomic-diversity-r/reference/ozkan_pto_full.md)
+and by `batch_analysis(full = TRUE)`. Every run is fully reproducible
+through a `seed` argument.
 
 ## 📚 Learn more
 
@@ -180,6 +216,9 @@ website:
 - **[Ozkan pTO
   Method](https://mgorgoz.github.io/taxonomic-diversity-r/articles/ozkan-pto.html)**
   — Deng entropy, the slicing procedure, and the 8 indices
+- **[Classical
+  Indices](https://mgorgoz.github.io/taxonomic-diversity-r/articles/classical-indices.html)**
+  — Shannon (with bias corrections) and Simpson
 - **[Clarke & Warwick
   Distinctness](https://mgorgoz.github.io/taxonomic-diversity-r/articles/clarke-warwick.html)**
 - **[Visualization
@@ -227,7 +266,7 @@ citation("taxdiv")
   [10.5152/forestist.2021.21025](https://doi.org/10.5152/forestist.2021.21025)
 - Deng, Y. (2016). Deng entropy. *Chaos, Solitons & Fractals*, 91,
   549–553. doi:
-  [10.1016/j.chaos.2016.08.011](https://doi.org/10.1016/j.chaos.2016.08.011)
+  [10.1016/j.chaos.2016.07.014](https://doi.org/10.1016/j.chaos.2016.07.014)
 
 **Taxonomic distinctness**
 
