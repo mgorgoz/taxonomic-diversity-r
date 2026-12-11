@@ -5,27 +5,27 @@
 - **Muhammet Murat Gorgoz**. Author, maintainer, copyright holder.
   [](https://orcid.org/0000-0002-6398-0005)
 
-- **Kursad Ozkan**. Author. [](https://orcid.org/0000-0002-8526-7243)
+- **Serkan Ozdemir**. Author. [](https://orcid.org/0000-0002-9425-3724)
 
 - **Mehmet Guvenc Negiz**. Author, thesis advisor.
   [](https://orcid.org/0009-0008-1507-8712)
 
 - **Ahmet Mert**. Author. [](https://orcid.org/0000-0001-6859-0308)
 
-- **Serkan Ozdemir**. Author. [](https://orcid.org/0000-0002-9425-3724)
+- **Kursad Ozkan**. Author. [](https://orcid.org/0000-0002-8526-7243)
 
 ## Citation
 
 Source:
 [`inst/CITATION`](https://github.com/mgorgoz/taxonomic-diversity-r/blob/main/inst/CITATION)
 
-Gorgoz M, Ozkan K, Negiz M, Mert A, Ozdemir S (2026). *taxdiv: Taxonomic
+Gorgoz M, Ozdemir S, Negiz M, Mert A, Ozkan K (2026). *taxdiv: Taxonomic
 Diversity Indices Using Deng Entropy*. R package version 1.0.0,
 <https://github.com/mgorgoz/taxonomic-diversity-r>.
 
     @Manual{,
       title = {taxdiv: Taxonomic Diversity Indices Using Deng Entropy},
-      author = {Muhammet Murat Gorgoz and Kursad Ozkan and Mehmet Guvenc Negiz and Ahmet Mert and Serkan Ozdemir},
+      author = {Muhammet Murat Gorgoz and Serkan Ozdemir and Mehmet Guvenc Negiz and Ahmet Mert and Kursad Ozkan},
       year = {2026},
       note = {R package version 1.0.0},
       url = {https://github.com/mgorgoz/taxonomic-diversity-r},
