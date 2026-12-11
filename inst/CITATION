@@ -3,10 +3,10 @@ bibentry(
   title    = "taxdiv: Taxonomic Diversity Indices Using Deng Entropy",
   author   = c(
     person("Muhammet Murat", "Gorgoz"),
-    person("Kursad", "Ozkan"),
+    person("Serkan", "Ozdemir"),
     person("Mehmet Guvenc", "Negiz"),
     person("Ahmet", "Mert"),
-    person("Serkan", "Ozdemir")
+    person("Kursad", "Ozkan")
   ),
   year     = "2026",
   note     = "R package version 1.0.0",

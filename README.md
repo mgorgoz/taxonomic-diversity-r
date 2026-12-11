@@ -240,7 +240,7 @@ Full documentation, tutorials, and the method theory live on the package website
 citation("taxdiv")
 ```
 
-> Gorgoz MM, Ozkan K, Negiz MG, Mert A, Ozdemir S (2026). *taxdiv: Taxonomic
+> Gorgoz MM, Ozdemir S, Negiz MG, Mert A, Ozkan K (2026). *taxdiv: Taxonomic
 > Diversity Indices Using Deng Entropy*. R package version 1.0.0.
 > <https://github.com/mgorgoz/taxonomic-diversity-r>
 >
@@ -308,4 +308,4 @@ Contributions are welcome:
 
 ## 📄 License
 
-MIT © Gorgoz MM, Ozkan K, Negiz MG, Mert A, Ozdemir S
+MIT © Gorgoz MM, Ozdemir S, Negiz MG, Mert A, Ozkan K

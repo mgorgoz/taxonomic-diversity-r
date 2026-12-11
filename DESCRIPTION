@@ -4,14 +4,14 @@ Version: 1.0.0
 Authors@R: c(
     person("Muhammet Murat", "Gorgoz", , "muratgorgoz350@gmail.com", role = c("aut", "cre", "cph"),
            comment = c(ORCID = "0000-0002-6398-0005")),
-    person("Kursad", "Ozkan", role = "aut",
-           comment = c(ORCID = "0000-0002-8526-7243")),
+    person("Serkan", "Ozdemir", role = "aut",
+           comment = c(ORCID = "0000-0002-9425-3724")),
     person("Mehmet Guvenc", "Negiz", role = c("aut", "ths"),
            comment = c(ORCID = "0009-0008-1507-8712")),
     person("Ahmet", "Mert", role = "aut",
            comment = c(ORCID = "0000-0001-6859-0308")),
-    person("Serkan", "Ozdemir", role = "aut",
-           comment = c(ORCID = "0000-0002-9425-3724"))
+    person("Kursad", "Ozkan", role = "aut",
+           comment = c(ORCID = "0000-0002-8526-7243"))
     )
 Description: Calculates taxonomic diversity indices for ecological community
     data using Deng entropy framework and classical approaches (Shannon,
@@ -33,7 +33,6 @@ Encoding: UTF-8
 Language: en-US
 LazyData: true
 Roxygen: list(markdown = TRUE)
-RoxygenNote: 7.3.3
 Depends:
     R (>= 4.1.0)
 Suggests:
@@ -52,3 +51,4 @@ VignetteBuilder: knitr
 URL: https://github.com/mgorgoz/taxonomic-diversity-r,
     https://mgorgoz.github.io/taxonomic-diversity-r/
 BugReports: https://github.com/mgorgoz/taxonomic-diversity-r/issues
+Config/roxygen2/version: 8.1.1
